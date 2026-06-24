@@ -1,0 +1,123 @@
+/* ══════════════════════════════════════════════════════
+   PROYECCIÓN ÓPTICA SALUD VISUAL — Design System
+   Paleta: azul marino profundo + dorado champagne + blanco
+   ══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Colores */
+  --navy:       #0d1b2a;   /* azul marino profundo (fondo nav) */
+  --navy-mid:   #1a2e44;   /* azul medio (hover, cards dark) */
+  --gold:       #b8974a;   /* dorado champagne (acento primario) */
+  --gold-light: #d4b06a;   /* dorado claro (hover, bordes) */
+  --cream:      #f5f0e8;   /* crema cálido (fondo general) */
+  --white:      #ffffff;
+  --gray-50:    #f9f7f4;
+  --gray-100:   #ede9e2;
+  --gray-300:   #c4bdb2;
+  --gray-500:   #7d7469;
+  --gray-700:   #3d3530;
+  --danger:     #c0392b;
+  --success:    #1a6b4a;
+  --info:       #1d4e7a;
+
+  /* Tipografía */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  /* Espaciado */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+
+  /* Sombras */
+  --shadow-sm:  0 1px 3px rgba(13,27,42,0.08);
+  --shadow-md:  0 4px 16px rgba(13,27,42,0.12);
+  --shadow-lg:  0 8px 32px rgba(13,27,42,0.16);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--gray-700);
+  background: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar elegante */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── Tipografía ──────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+/* ── Inputs globales ─────────────────────────────────── */
+input, select, textarea {
+  font-family: var(--font-body);
+  font-size: 14px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--white);
+  color: var(--gray-700);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,151,74,0.15);
+}
+
+/* ── Botones globales ────────────────────────────────── */
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+
+/* ── Tabla global ────────────────────────────────────── */
+table { border-collapse: collapse; width: 100%; }
+th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray-500);
+  padding: 10px 14px;
+  text-align: left;
+  background: var(--gray-50);
+  border-bottom: 2px solid var(--gray-100);
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--gray-50); }
+
+/* ── Print ───────────────────────────────────────────── */
+@media print {
+  .no-print { display: none !important; }
+}
