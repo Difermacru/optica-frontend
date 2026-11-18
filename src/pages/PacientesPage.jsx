@@ -7,6 +7,8 @@ import {
 } from '../services/pacientes'
 import { getVentasPaciente } from '../services/mejoras'
 import BoletaImprimir from '../components/ventas/BoletaImprimir'
+import RecetaImprimir from '../components/receta/RecetaImprimir'
+import { IconoAgenda, IconoImprimir } from '../components/Iconos'
 
 const PAGINATION_INIT = { total: 0, page: 1, pages: 1 }
 
@@ -21,6 +23,7 @@ export default function PacientesPage() {
   const [graduaciones, setGraduaciones]     = useState([])
   const [ventasPaciente, setVentasPaciente] = useState([])
   const [boletaId, setBoletaId]             = useState(null)
+  const [recetaGradId, setRecetaGradId]     = useState(null)
   const [mostrarGradForm, setMostrarGradForm] = useState(false)
   const [loadingGrad, setLoadingGrad]         = useState(false)
 
@@ -196,9 +199,16 @@ export default function PacientesPage() {
           <p style={{ color: 'var(--gray-300)', fontSize: 14 }}>Sin graduaciones registradas aún.</p>
         ) : graduaciones.map(g => (
           <div key={g.id} style={{ ...cardInner, marginBottom: 10 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-              <strong style={{ fontSize: 14 }}>📅 {g.fecha?.slice(0, 10)}</strong>
-              <button onClick={() => handleEliminarGraduacion(g.id)} style={btnLinkDanger}>Eliminar</button>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <strong style={{ fontSize: 14 }}><IconoAgenda size={14} /> {g.fecha?.slice(0, 10)}</strong>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <button onClick={() => setRecetaGradId(g.id)} style={btnReceta}>
+                  <IconoImprimir size={14} /> Imprimir receta
+                </button>
+                <button onClick={() => handleEliminarGraduacion(g.id)} style={btnLinkDanger}>
+                  Eliminar
+                </button>
+              </div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
               <OjoGrid label="OD" g={g} p="od" />
@@ -232,7 +242,7 @@ export default function PacientesPage() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <strong>${Number(v.total).toLocaleString('es-CL')}</strong>
-                <button onClick={() => setBoletaId(v.id)} style={btnSmall}>🖨️ Boleta</button>
+                <button onClick={() => setBoletaId(v.id)} style={btnSmall}><IconoImprimir size={13} /> Boleta</button>
               </div>
             </div>
             {v.detalle?.map((d, i) => (
@@ -245,6 +255,13 @@ export default function PacientesPage() {
       </div>
 
       {boletaId && <BoletaImprimir ventaId={boletaId} onClose={() => setBoletaId(null)} />}
+      {recetaGradId && (
+        <RecetaImprimir
+          pacienteId={pacienteActual.id}
+          graduacionId={recetaGradId}
+          onClose={() => setRecetaGradId(null)}
+        />
+      )}
     </div>
   )
 
@@ -366,4 +383,5 @@ const btnLink       = { background: 'none', border: 'none', cursor: 'pointer', c
 const btnLinkDanger = { background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger)', fontSize: 13 }
 const btnNav        = { padding: '7px 14px', background: 'var(--gray-50)', border: 'none', borderRadius: 'var(--radius-md)', cursor: 'pointer', fontSize: 14 }
 const btnSmall      = { padding: '4px 8px', background: 'var(--gray-50)', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 12 }
+const btnReceta     = { padding: '4px 10px', background: 'linear-gradient(135deg, #b8974a, #d4b06a)', color: '#0d1b2a', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 12, fontWeight: 600 }
 const errorStyle    = { background: 'rgba(192,57,43,0.08)', color: 'var(--danger)', padding: '10px 14px', borderRadius: 'var(--radius-md)', fontSize: 14, marginBottom: 12 }

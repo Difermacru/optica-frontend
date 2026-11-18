@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { getProductos, createVenta, getVentas, anularVenta, getResumenDia } from '../services/inventario'
 import { getPacientes } from '../services/pacientes'
+import { IconoPacientes, IconoCarrito, IconoHistorial, IconoBuscar, IconoVisto } from '../components/Iconos'
 
 const hoy = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Santiago' })
 
@@ -33,8 +34,9 @@ export default function VentasPage() {
 
   useEffect(() => {
     if (busqPaciente.length < 2) { setPacientes([]); return }
+    // La API devuelve { ok, data, pagination }: usamos data como lista de pacientes
     const t = setTimeout(() =>
-      getPacientes(busqPaciente).then(p => { setPacientes(p); setMostrarPacientes(true) }).catch(() => { }), 300)
+      getPacientes(busqPaciente).then(r => { setPacientes(r.data ?? r); setMostrarPacientes(true) }).catch(() => { }), 300)
     return () => clearTimeout(t)
   }, [busqPaciente])
 
@@ -112,8 +114,8 @@ export default function VentasPage() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
         <h2 style={titulo}>Ventas</h2>
         <div style={{ display: 'flex', gap: 8 }}>
-          <button onClick={() => setVista('pos')} style={vista === 'pos' ? btnPrimario : btnSecundario}>🛒 POS</button>
-          <button onClick={() => setVista('historial')} style={vista === 'historial' ? btnPrimario : btnSecundario}>📋 Historial</button>
+          <button onClick={() => setVista('pos')} style={vista === 'pos' ? btnPrimario : btnSecundario}><IconoCarrito size={14} /> POS</button>
+          <button onClick={() => setVista('historial')} style={vista === 'historial' ? btnPrimario : btnSecundario}><IconoHistorial size={14} /> Historial</button>
         </div>
       </div>
 
@@ -121,7 +123,7 @@ export default function VentasPage() {
 
       {ventaExitosa && (
         <div style={{ background: 'rgba(26,107,74,0.1)', border: '1px solid #16a34a', borderRadius: 'var(--radius-md)', padding: 16, marginBottom: 16 }}>
-          <strong style={{ color: 'var(--success)' }}>✓ Venta #{ventaExitosa.id} registrada</strong>
+          <strong style={{ color: 'var(--success)' }}><IconoVisto size={14} /> Venta #{ventaExitosa.id} registrada</strong>
           <span style={{ color: 'var(--success)', marginLeft: 8 }}>Total: ${Number(ventaExitosa.total).toLocaleString('es-CL')}</span>
           <button onClick={() => setVentaExitosa(null)} style={{ float: 'right', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--success)' }}>×</button>
         </div>
@@ -131,9 +133,16 @@ export default function VentasPage() {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: 16 }}>
           <div>
             <div style={{ position: 'relative', marginBottom: 16 }}>
+              {/* Lupa dibujada encima del input (un SVG no se puede poner dentro del placeholder) */}
+              <IconoBuscar size={14} style={{
+                position: 'absolute', left: 10, top: '50%',  // A la izquierda, centrada en vertical
+                transform: 'translateY(-50%)',
+                color: 'var(--gray-300)',                    // Mismo gris que el placeholder
+                pointerEvents: 'none',                       // Deja hacer clic en el input a través del ícono
+              }} />
               <input value={busqProducto} onChange={e => setBusqProducto(e.target.value)}
-                placeholder="🔍 Buscar producto para agregar..."
-                style={{ ...inputStyle, width: '100%', boxSizing: 'border-box' }} />
+                placeholder="Buscar producto para agregar..."
+                style={{ ...inputStyle, width: '100%', boxSizing: 'border-box', paddingLeft: 32 }} />{/* Espacio para la lupa */}
               {productos.length > 0 && (
                 <div style={dropdown}>
                   {productos.map(p => (
@@ -150,7 +159,7 @@ export default function VentasPage() {
 
             {carrito.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '48px 0', color: 'var(--gray-300)' }}>
-                <div style={{ fontSize: 32 }}>🛒</div>
+                <div><IconoCarrito size={32} /></div>
                 <p>Busca un producto para agregarlo</p>
               </div>
             ) : (
@@ -292,7 +301,7 @@ export default function VentasPage() {
                   )}
                 </div>
               </div>
-              {v.nombre && <div style={{ fontSize: 13, color: 'var(--gray-500)', marginTop: 4 }}>👤 {v.nombre} {v.apellido}</div>}
+              {v.nombre && <div style={{ fontSize: 13, color: 'var(--gray-500)', marginTop: 4 }}><IconoPacientes size={13} /> {v.nombre} {v.apellido}</div>}
             </div>
           ))}
 

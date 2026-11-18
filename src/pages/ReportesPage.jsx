@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getReporteVentas, getControlAnual } from '../services/mejoras'
+import { IconoVentas, IconoControl, IconoCheck, IconoAlerta } from '../components/Iconos'
 
 const hoy    = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Santiago' })
 const primerDiaMes = () => hoy().slice(0, 7) + '-01'
@@ -44,8 +45,8 @@ export default function ReportesPage() {
       {/* Tabs */}
       <div style={{ display: 'flex', gap: 0, borderBottom: '2px solid #e5e7eb', marginBottom: 20 }}>
         {[
-          { id: 'ventas',  label: '💰 Ventas' },
-          { id: 'control', label: '👁️ Control anual' },
+          { id: 'ventas',  label: <><IconoVentas size={14} /> Ventas</> },
+          { id: 'control', label: <><IconoControl size={14} /> Control anual</> },
         ].map(t => (
           <button key={t.id} onClick={() => setTab(t.id)} style={{
             padding: '10px 20px', border: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 500,
@@ -171,7 +172,7 @@ export default function ReportesPage() {
 
           {!loading && control.length === 0 && (
             <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--gray-300)' }}>
-              <div style={{ fontSize: 32, marginBottom: 8 }}>✅</div>
+              <div style={{ marginBottom: 8 }}><IconoCheck size={32} style={{ color: '#000' }} />{/* Ícono en negro */}</div>
               <p>¡Todos los pacientes tienen su control al día!</p>
             </div>
           )}
@@ -179,7 +180,7 @@ export default function ReportesPage() {
           {control.length > 0 && (
             <>
               <div style={{ background: 'rgba(184,151,74,0.1)', border: '1px solid #fde047', borderRadius: 'var(--radius-md)', padding: 12, marginBottom: 16, fontSize: 14, color: '#7a5c1e' }}>
-                ⚠️ <strong>{control.length} pacientes</strong> necesitan control visual
+                <IconoAlerta size={14} /> <strong>{control.length} pacientes</strong> necesitan control visual
               </div>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
                 <thead>

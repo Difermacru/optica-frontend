@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { getProductos, getCategorias, createProducto, updateProducto, deleteProducto, ajustarStock } from '../services/inventario'
+import { IconoAlerta } from '../components/Iconos'
 
 const EMPTY = { codigo: '', nombre: '', categoria_id: '', marca: '', precio_costo: '', precio_venta: '', stock: '', stock_minimo: 1 }
 
@@ -116,7 +117,7 @@ export default function InventarioPage() {
                   <td style={td}><strong>${Number(p.precio_venta).toLocaleString('es-CL')}</strong></td>
                   <td style={td}>
                     <span style={{ color: p.stock <= p.stock_minimo ? 'var(--danger)' : 'var(--success)', fontWeight: 500 }}>
-                      {p.stock} {p.stock <= p.stock_minimo && '⚠️'}
+                      {p.stock} {p.stock <= p.stock_minimo && <IconoAlerta size={13} />}
                     </span>
                   </td>
                   <td style={{ ...td, display: 'flex', gap: 4 }}>

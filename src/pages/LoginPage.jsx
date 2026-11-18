@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
+// Logo de la óptica guardado en src/assets
+import logo from '../assets/logo-proyeccion.png'
 
 export default function LoginPage({ onLogin }) {
   const { login } = useAuth()
@@ -54,37 +56,19 @@ export default function LoginPage({ onLogin }) {
         boxShadow: '0 24px 64px rgba(0,0,0,0.4)',
       }}>
         {/* Logo */}
-        <div style={{ textAlign: 'center', marginBottom: 40 }}>
-          <div style={{
-            width: 64, height: 64, borderRadius: '50%', margin: '0 auto 16px',
-            background: 'radial-gradient(circle at 35% 35%, #7ab3e8, #1a4a7a, #0d1b2a)',
-            boxShadow: '0 0 24px rgba(122,179,232,0.3)',
-          }} />
-          <div style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 22,
-            fontWeight: 600,
-            color: 'var(--white)',
-            letterSpacing: '0.06em',
-            marginBottom: 4,
-          }}>
-            PROYECCIÓN ÓPTICA
-          </div>
-          <div style={{
-            fontSize: 10, color: 'var(--gold)',
-            letterSpacing: '0.2em', textTransform: 'uppercase',
-            marginBottom: 6,
-          }}>
-            SALUD VISUAL
-          </div>
-          <div style={{
-            fontFamily: 'var(--font-display)',
-            fontStyle: 'italic',
-            fontSize: 13,
-            color: 'rgba(255,255,255,0.4)',
-          }}>
-            Proyectamos tu mejor visión.
-          </div>
+        <div style={{ textAlign: 'center', marginBottom: 32 }}>
+          {/* Imagen del logo oficial (incluye nombre, "Salud Visual" y eslogan) */}
+          <img
+            src={logo}
+            alt="Proyección Óptica - Salud Visual"
+            style={{
+              width: '100%',      // Ocupa el ancho disponible de la tarjeta
+              maxWidth: 300,      // Sin pasar de 300px para que no se pixele
+              height: 'auto',     // Mantiene la proporción original
+              display: 'block',
+              margin: '0 auto',   // Centrado horizontal
+            }}
+          />
         </div>
 
         {error && (

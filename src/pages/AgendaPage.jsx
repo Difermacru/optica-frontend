@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import CitaForm from '../components/citas/CitaForm'
 import { getCitasDelDia, createCita, updateCita, cambiarEstado, deleteCita } from '../services/citas'
+import { IconoAgenda, IconoNotas, IconoVisto, IconoCerrar } from '../components/Iconos'
 
 const hoy = () => new Date().toISOString().split('T')[0]
 
@@ -162,7 +163,7 @@ export default function AgendaPage() {
 
       {!loading && citas.length === 0 && (
         <div style={{ textAlign: 'center', padding: '48px 0', color: 'var(--gray-300)' }}>
-          <div style={{ fontSize: 32, marginBottom: 8 }}>📅</div>
+          <div style={{ marginBottom: 8 }}><IconoAgenda size={32} /></div>
           <p>No hay citas agendadas para este día.</p>
         </div>
       )}
@@ -187,15 +188,15 @@ export default function AgendaPage() {
                   <div style={{ color: 'var(--gray-300)', fontStyle: 'italic' }}>Sin paciente asignado</div>
                 )}
                 {cita.motivo && <div style={{ fontSize: 13, color: 'var(--gray-500)', marginTop: 2 }}>{cita.motivo}</div>}
-                {cita.notas && <div style={{ fontSize: 12, color: 'var(--gray-300)', marginTop: 2 }}>📝 {cita.notas}</div>}
+                {cita.notas && <div style={{ fontSize: 12, color: 'var(--gray-300)', marginTop: 2 }}><IconoNotas size={12} /> {cita.notas}</div>}
               </div>
 
               {/* Acciones */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginLeft: 12 }}>
                 {cita.estado === 'pendiente' && (
                   <>
-                    <button onClick={() => handleEstado(cita.id, 'atendido')} style={btnAtendido}>✓ Atendido</button>
-                    <button onClick={() => handleEstado(cita.id, 'cancelado')} style={btnCancelar}>✗ Cancelar</button>
+                    <button onClick={() => handleEstado(cita.id, 'atendido')} style={btnAtendido}><IconoVisto size={13} /> Atendido</button>
+                    <button onClick={() => handleEstado(cita.id, 'cancelado')} style={btnCancelar}><IconoCerrar size={12} /> Cancelar</button>
                   </>
                 )}
                 {cita.estado === 'cancelado' && (

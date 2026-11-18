@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getPacientes } from '../../services/pacientes'
+import { IconoVisto } from '../Iconos'
 
 const EMPTY = {
   paciente_id: '',
@@ -69,7 +70,7 @@ export default function CitaForm({ inicial = null, onSubmit, onCancel, loading }
         )}
         {pacienteSeleccionado && (
           <span style={{ fontSize: 12, color: 'var(--success)', marginTop: 2, display: 'block' }}>
-            ✓ {pacienteSeleccionado.nombre} {pacienteSeleccionado.apellido} — {pacienteSeleccionado.rut}
+            <IconoVisto size={12} /> {pacienteSeleccionado.nombre} {pacienteSeleccionado.apellido} — {pacienteSeleccionado.rut}
           </span>
         )}
       </div>

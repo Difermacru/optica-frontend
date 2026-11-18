@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react'
 import { getVentaParaImprimir } from '../../services/mejoras'
+import { IconoImprimir } from '../Iconos'
+// Emblema del logo (P + lente)
+import emblema from '../../assets/logo-emblema.png'
 
 export default function BoletaImprimir({ ventaId, onClose }) {
   const [venta, setVenta]     = useState(null)
@@ -40,12 +43,16 @@ export default function BoletaImprimir({ ventaId, onClose }) {
       <div style={{ ...modalBox, maxWidth: 480 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }} className="no-print">
           <button onClick={onClose} style={btnSecundario}>← Volver</button>
-          <button onClick={() => window.print()} style={btnPrimario}>🖨️ Imprimir</button>
+          <button onClick={() => window.print()} style={btnPrimario}><IconoImprimir size={14} /> Imprimir</button>
         </div>
 
         <div id="boleta" style={{ fontFamily: 'monospace', fontSize: 13, lineHeight: 1.6 }}>
           <div style={{ textAlign: 'center', marginBottom: 12 }}>
-            <div style={{ fontSize: 18, fontWeight: 700 }}>👓 ÓpticaSystem</div>
+            <div style={{ fontSize: 18, fontWeight: 700 }}>
+              {/* Emblema del logo al lado del nombre */}
+              <img src={emblema} alt="" style={{ height: 22, width: 'auto', verticalAlign: 'middle', marginRight: 6 }} />
+              Proyección Óptica
+            </div>
             <div style={{ fontSize: 11, color: 'var(--gray-500)' }}>Boleta de Venta N° {venta.id}</div>
           </div>
 

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { getOrdenes, createOrden, cambiarEstadoOrden, deleteOrden } from '../services/mejoras'
 import { getPacientes } from '../services/pacientes'
+import { IconoInventario, IconoNotas, IconoVisto } from '../components/Iconos'
 
 const ESTADO = {
   en_proceso: { label: 'En proceso', bg: 'rgba(184,151,74,0.1)', text: '#7a5c1e' },
@@ -145,16 +146,16 @@ export default function OrdenesPage() {
                     {o.adicion   && <span>ADD: {o.adicion}</span>}
                   </div>
                 )}
-                {o.notas && <div style={{ fontSize: 12, color: 'var(--gray-300)', marginTop: 4 }}>📝 {o.notas}</div>}
+                {o.notas && <div style={{ fontSize: 12, color: 'var(--gray-300)', marginTop: 4 }}><IconoNotas size={12} /> {o.notas}</div>}
               </div>
 
               {/* Acciones */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginLeft: 12 }}>
                 {o.estado === 'en_proceso' && (
-                  <button onClick={() => handleEstado(o.id, 'listo')} style={btnListo}>✓ Listo</button>
+                  <button onClick={() => handleEstado(o.id, 'listo')} style={btnListo}><IconoVisto size={13} /> Listo</button>
                 )}
                 {o.estado === 'listo' && (
-                  <button onClick={() => handleEstado(o.id, 'entregado')} style={btnEntregado}>📦 Entregar</button>
+                  <button onClick={() => handleEstado(o.id, 'entregado')} style={btnEntregado}><IconoInventario size={14} /> Entregar</button>
                 )}
                 {o.estado === 'entregado' && (
                   <button onClick={() => handleEstado(o.id, 'en_proceso')} style={btnReactivar}>↺ Reabrir</button>
